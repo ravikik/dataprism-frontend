@@ -118,7 +118,7 @@ export default function CachingStrategyPage() {
                 90% Cost Reduction
               </Typography>
               <Typography variant="body2" sx={{ lineHeight: 1.5 }}>
-                Cached responses avoid expensive Claude API calls and database queries
+                Cached responses avoid expensive AI Platform API calls and database queries
               </Typography>
             </CardContent>
           </Card>
@@ -284,7 +284,7 @@ PGVECTOR_DB_PASSWORD=your-secure-password
 PGVECTOR_SIMILARITY_THRESHOLD=0.90
 
 # Vector Index Specs
-# Dimension: 1536 (Claude embeddings)
+# Dimension: 1536 (model embeddings)
 # Metric: cosine (using <=> operator)
 # Tables: query_cache, schema_cache, conversation_cache`}
             </pre>
@@ -299,7 +299,7 @@ PGVECTOR_SIMILARITY_THRESHOLD=0.90
               <br />
               ✓ Response time: <strong>4-6s → 150ms</strong> (27-40x faster)
               <br />
-              ✓ Cost savings: <strong>90% reduction</strong> on Claude API calls
+              ✓ Cost savings: <strong>90% reduction</strong> on AI Platform API calls
             </Typography>
           </Box>
         </Paper>
@@ -346,7 +346,7 @@ PGVECTOR_SIMILARITY_THRESHOLD=0.90
               <li>Install pgvector extension in PostgreSQL (<code>CREATE EXTENSION vector;</code>)</li>
               <li>Create VectorCache class with similarity search</li>
               <li>Set up vector tables (dimension: 1536, metric: cosine)</li>
-              <li>Implement query embedding using Claude or dedicated model</li>
+              <li>Implement query embedding using AI platform or dedicated model</li>
               <li>Store query-response pairs with metadata</li>
               <li>Fine-tune similarity threshold (default: 0.90)</li>
             </ul>
@@ -487,7 +487,7 @@ PGVECTOR_SIMILARITY_THRESHOLD=0.90
               <Divider sx={{ my: 1, borderColor: 'warning.main' }} />
               <Stack spacing={0.75}>
                 <Typography variant="body2" sx={{ display: 'flex', justifyContent: 'space-between', color: 'white', fontSize: '0.78rem' }}>
-                  <span>Claude API (2M tokens)</span>
+                  <span>AI Platform API (2M tokens)</span>
                   <strong>$1,500</strong>
                 </Typography>
                 <Typography variant="body2" sx={{ display: 'flex', justifyContent: 'space-between', color: 'white', fontSize: '0.78rem' }}>
@@ -519,7 +519,7 @@ PGVECTOR_SIMILARITY_THRESHOLD=0.90
               <Divider sx={{ my: 2, borderColor: 'success.main' }} />
               <Stack spacing={1}>
                 <Typography variant="body2" sx={{ display: 'flex', justifyContent: 'space-between', color: 'white' }}>
-                  <span>Claude API (200K tokens)</span>
+                  <span>AI Platform API (200K tokens)</span>
                   <strong>$150</strong>
                 </Typography>
                 <Typography variant="body2" sx={{ display: 'flex', justifyContent: 'space-between', color: 'white' }}>
@@ -569,7 +569,7 @@ PGVECTOR_SIMILARITY_THRESHOLD=0.90
                 <td style={{ padding: '12px', textAlign: 'right', color: '#4caf50' }}>$60</td>
               </tr>
               <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-                <td style={{ padding: '12px 12px 12px 24px' }}>AI Model (Claude API)</td>
+                <td style={{ padding: '12px 12px 12px 24px' }}>AI Model (AI Platform API)</td>
                 <td style={{ padding: '12px', textAlign: 'right' }}>—</td>
                 <td style={{ padding: '12px', textAlign: 'right' }}>$1,500</td>
                 <td style={{ padding: '12px', textAlign: 'right', color: '#4caf50' }}>$150</td>
@@ -814,7 +814,7 @@ PGVECTOR_SIMILARITY_THRESHOLD=0.90
                   2. Pay-Per-Use Model
                 </Typography>
                 <Typography variant="body2" sx={{ color: 'success.light' }}>
-                  Claude API charges only for tokens used. Cache hits cost near-zero (&lt;$0.001/query).
+                  AI Platform API charges only for tokens used. Cache hits cost near-zero (&lt;$0.001/query).
                 </Typography>
               </Box>
               <Box>

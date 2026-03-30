@@ -44,7 +44,7 @@ const comparisonData: { category: string; feature: string; dataPrism: Support; g
   // Architecture
   { category: '🏗️ Architecture', feature: 'Open-source / self-hosted', dataPrism: 'full', genie: 'none' },
   { category: '🏗️ Architecture', feature: 'Works outside Databricks', dataPrism: 'full', genie: 'none' },
-  { category: '🏗️ Architecture', feature: 'Pluggable AI backend (Claude, etc.)', dataPrism: 'full', genie: 'none' },
+  { category: '🏗️ Architecture', feature: 'Pluggable AI backend (custom model via OAuth)', dataPrism: 'full', genie: 'none' },
   { category: '🏗️ Architecture', feature: 'Native Databricks integration', dataPrism: 'full', genie: 'full' },
   { category: '🏗️ Architecture', feature: 'Extensible tool architecture', dataPrism: 'full', genie: 'none' },
 
@@ -57,7 +57,7 @@ const comparisonData: { category: string; feature: string; dataPrism: Support; g
   // AI & NLP
   { category: '🤖 AI & NLP', feature: 'Natural language to SQL', dataPrism: 'full', genie: 'full' },
   { category: '🤖 AI & NLP', feature: 'Conversational follow-ups', dataPrism: 'full', genie: 'full' },
-  { category: '🤖 AI & NLP', feature: 'Claude Sonnet 4 (latest)', dataPrism: 'full', genie: 'none' },
+  { category: '🤖 AI & NLP', feature: 'Custom AI model with OAuth', dataPrism: 'full', genie: 'none' },
   { category: '🤖 AI & NLP', feature: 'Custom AI model selection', dataPrism: 'full', genie: 'none' },
   { category: '🤖 AI & NLP', feature: 'Works without API keys (demo mode)', dataPrism: 'full', genie: 'none' },
   { category: '🤖 AI & NLP', feature: 'Streaming responses', dataPrism: 'full', genie: 'partial' },

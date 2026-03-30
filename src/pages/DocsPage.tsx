@@ -46,19 +46,19 @@ export default function DocsPage() {
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
               <Chip label="Tier 1" size="medium" color="success" sx={{ width: 60 }} />
               <Typography variant="body1" sx={{ color: 'text.secondary' }}>
-                <strong>Full Mode</strong> — Claude AI + Databricks + AWS (all features enabled)
+                <strong>Full Mode</strong> — AI Platform + Databricks + AWS (all features enabled)
               </Typography>
             </Box>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
               <Chip label="Tier 2" size="medium" color="primary" sx={{ width: 60 }} />
               <Typography variant="body1" sx={{ color: 'text.secondary' }}>
-                <strong>AI Mode</strong> — Claude AI only (uses mock data for queries)
+                <strong>AI Mode</strong> — AI Platform only (uses mock data for queries)
               </Typography>
             </Box>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
               <Chip label="Tier 3" size="medium" color="warning" sx={{ width: 60 }} />
               <Typography variant="body1" sx={{ color: 'text.secondary' }}>
-                <strong>Demo Mode</strong> — No API keys (mock NLP engine with sample data)
+                <strong>Demo Mode</strong> — No OAuth configured (mock NLP engine with sample data)
               </Typography>
             </Box>
           </Stack>
@@ -90,11 +90,12 @@ export default function DocsPage() {
           </Typography>
 
           <Typography variant="subtitle2" sx={{ fontWeight: 600, mb: 1 }}>
-            Claude AI (Anthropic API Key)
+            AI Platform (OAuth Client Credentials)
           </Typography>
           <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2 }}>
-            Provide your Anthropic API key (starts with <code>sk-ant-</code>) to enable AI-powered responses.
-            Without this key, DataPrism runs in Demo mode with a mock NLP engine.
+            Configure the AI platform OAuth credentials in the server <code>.env</code> file
+            (<code>AI_PLATFORM_CLIENT_ID</code>, <code>AI_PLATFORM_CLIENT_SECRET</code>, <code>AI_PLATFORM_TOKEN_URL</code>).
+            Without these, DataPrism runs in Demo mode with a mock NLP engine.
           </Typography>
 
           <Divider sx={{ my: 2 }} />

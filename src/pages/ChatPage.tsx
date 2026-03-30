@@ -21,7 +21,6 @@ import {
 } from '../services/api';
 import { addTokenUsage } from '../hooks/useTokenStats';
 import {
-  getAnthropicKey, setAnthropicKey,
   getDatabricksConfig, setDatabricksConfig,
   getAWSConfig, setAWSConfig,
 } from '../services/credentials';
@@ -40,7 +39,6 @@ const EXAMPLE_QUESTIONS = [
 ];
 
 function SettingsDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const [apiKey, setApiKey] = useState(getAnthropicKey);
   const [dbHost, setDbHost] = useState(() => getDatabricksConfig().host);
   const [dbToken, setDbToken] = useState(() => getDatabricksConfig().token);
   const [dbWarehouse, setDbWarehouse] = useState(() => getDatabricksConfig().warehouseId);
@@ -60,7 +58,6 @@ function SettingsDrawer({ open, onClose }: { open: boolean; onClose: () => void 
   }, [open]);
 
   const handleSave = () => {
-    setAnthropicKey(apiKey);
     setDatabricksConfig(dbHost, dbToken, dbWarehouse);
     setAWSConfig(awsAccess, awsSecret, awsRegion);
     setSaved(true);
@@ -148,15 +145,13 @@ function SettingsDrawer({ open, onClose }: { open: boolean; onClose: () => void 
         </>
       )}
 
-      <Typography variant="subtitle2" sx={{ mb: 1, fontWeight: 600 }}>Claude AI</Typography>
-      <TextField
-        fullWidth size="small" label="Anthropic API Key"
-        type="password" value={apiKey}
-        onChange={e => setApiKey(e.target.value)}
-        placeholder="sk-ant-..."
-        helperText="Optional — enables AI-powered responses"
-        sx={{ mb: 2 }}
-      />
+      <Paper elevation={0} sx={{ p: 1.5, mb: 2, bgcolor: 'action.hover' }}>
+        <Typography variant="subtitle2" sx={{ fontWeight: 600, mb: 0.5 }}>AI Platform</Typography>
+        <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: '0.8rem' }}>
+          AI model is configured server-side via OAuth client credentials flow.
+          No API keys needed in the browser.
+        </Typography>
+      </Paper>
 
       <Divider sx={{ my: 2 }} />
 

@@ -41,7 +41,7 @@ export default function MCPPage() {
   ];
 
   const mcpModeBenefits = [
-    { icon: <ShareIcon />, title: 'Reusable', description: 'Use with Claude Desktop' },
+    { icon: <ShareIcon />, title: 'Reusable', description: 'Use with any MCP client' },
     { icon: <IntegrationInstructionsIcon />, title: 'Standard', description: 'MCP protocol compliant' },
     { icon: <ExtensionIcon />, title: 'Portable', description: 'Any MCP client can connect' },
   ];
@@ -68,7 +68,7 @@ export default function MCPPage() {
             Two Modes Available
           </Typography>
           <Typography variant="body2" sx={{ lineHeight: 1.6 }}>
-            DataPrism can run in <strong>Direct Executor mode</strong> (default, faster) or <strong>MCP Server mode</strong> (reusable by Claude Desktop).
+            DataPrism can run in <strong>Direct Executor mode</strong> (default, faster) or <strong>MCP Server mode</strong> (reusable by any MCP client).
             Choose based on your needs—both provide the same functionality!
           </Typography>
         </Alert>
@@ -79,12 +79,12 @@ export default function MCPPage() {
             What is MCP?
           </Typography>
           <Typography variant="body1" sx={{ color: 'text.secondary', mb: 2, lineHeight: 1.6 }}>
-            The <strong>Model Context Protocol (MCP)</strong> is Anthropic's open standard for connecting AI assistants to data sources and tools.
+            The <strong>Model Context Protocol (MCP)</strong> is an open standard for connecting AI assistants to data sources and tools.
             It allows tools to be:
           </Typography>
           <Stack spacing={1} sx={{ pl: 2 }}>
             {[
-              'Used by multiple clients (DataPrism, Claude Desktop, other MCP apps)',
+              'Used by multiple clients (DataPrism, MCP-compatible apps)',
               'Discovered automatically through standard protocol',
               'Isolated as standalone services',
               'Reused across different projects',
@@ -257,10 +257,10 @@ export default function MCPPage() {
 
               <Alert severity="info" sx={{ mb: 2 }}>
                 <Typography variant="body2" sx={{ fontWeight: 600 }}>
-                  For advanced users and Claude Desktop integration
+                  For advanced users and MCP client integration
                 </Typography>
                 <Typography variant="body2">
-                  Tools run as standalone MCP servers. Can be used by Claude Desktop and other MCP clients.
+                  Tools run as standalone MCP servers. Can be used by any MCP-compatible client.
                 </Typography>
               </Alert>
 
@@ -352,27 +352,15 @@ export default function MCPPage() {
           </Stack>
         </Paper>
 
-        {/* Claude Desktop Integration */}
+        {/* MCP Client Integration */}
         <Paper elevation={0} sx={{ p: 3, mb: 3 }}>
           <Typography variant="h6" sx={{ fontWeight: 600, mb: 2 }}>
-            Claude Desktop Integration
+            MCP Client Integration
           </Typography>
 
           <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2 }}>
-            You can connect DataPrism's MCP servers directly to Claude Desktop app!
+            You can connect DataPrism's MCP servers to any MCP-compatible client.
           </Typography>
-
-          <Typography variant="subtitle2" sx={{ fontWeight: 600, mb: 1 }}>
-            Configuration File Location:
-          </Typography>
-          <Stack spacing={1} sx={{ mb: 2, pl: 2 }}>
-            <Typography variant="body2" sx={{ fontFamily: '"JetBrains Mono", monospace', fontSize: '0.8rem' }}>
-              <strong>macOS:</strong> ~/Library/Application Support/Claude/claude_desktop_config.json
-            </Typography>
-            <Typography variant="body2" sx={{ fontFamily: '"JetBrains Mono", monospace', fontSize: '0.8rem' }}>
-              <strong>Windows:</strong> %APPDATA%\Claude\claude_desktop_config.json
-            </Typography>
-          </Stack>
 
           <Typography variant="subtitle2" sx={{ fontWeight: 600, mb: 1 }}>
             Configuration:
@@ -424,11 +412,11 @@ export default function MCPPage() {
         {/* Example Prompts */}
         <Paper elevation={0} sx={{ p: 3, mb: 3 }}>
           <Typography variant="h6" sx={{ fontWeight: 600, mb: 2 }}>
-            Example Prompts in Claude Desktop
+            Example MCP Prompts
           </Typography>
 
           <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2 }}>
-            Once configured, you can use these prompts in Claude Desktop:
+            Once configured, you can use these prompts with your MCP client:
           </Typography>
 
           <Stack spacing={1}>
@@ -490,7 +478,7 @@ export default function MCPPage() {
 
             <Box>
               <Typography variant="subtitle2" sx={{ fontWeight: 600, mb: 0.5 }}>
-                Claude Desktop can't connect
+                MCP client can't connect
               </Typography>
               <Stack spacing={0.5} sx={{ pl: 2 }}>
                 <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: '0.875rem' }}>
@@ -503,7 +491,7 @@ export default function MCPPage() {
                   • Ensure <code>tsx</code> is globally available or use full path to npx
                 </Typography>
                 <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: '0.875rem' }}>
-                  • Check Claude Desktop logs (varies by OS)
+                  • Check your MCP client logs for connection errors
                 </Typography>
               </Stack>
             </Box>
@@ -533,7 +521,7 @@ export default function MCPPage() {
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
               <CheckCircleIcon sx={{ color: 'primary.main' }} />
               <Typography variant="body2">
-                <strong>MCP Mode:</strong> Reusable, standardized (for Claude Desktop)
+                <strong>MCP Mode:</strong> Reusable, standardized (for MCP clients)
               </Typography>
             </Box>
           </Stack>
@@ -556,7 +544,7 @@ export default function MCPPage() {
             </a>
             {' '} | {' '}
             <a
-              href="https://github.com/anthropics/anthropic-sdk-typescript"
+              href="https://github.com/modelcontextprotocol/sdk"
               target="_blank"
               rel="noopener noreferrer"
               style={{ color: 'inherit', textDecoration: 'underline' }}
