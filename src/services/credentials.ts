@@ -1,4 +1,7 @@
-const KEY_API_KEY = 'dataprism-anthropic-key';
+const KEY_MODEL_ENDPOINT = 'dataprism-model-endpoint';
+const KEY_OAUTH_TOKEN = 'dataprism-oauth-token';
+const KEY_OAUTH_CLIENT_ID = 'dataprism-oauth-client-id';
+const KEY_OAUTH_TOKEN_URL = 'dataprism-oauth-token-url';
 const KEY_DB_HOST = 'dataprism-databricks-host';
 const KEY_DB_TOKEN = 'dataprism-databricks-token';
 const KEY_DB_WAREHOUSE = 'dataprism-databricks-warehouse';
@@ -8,8 +11,20 @@ const KEY_AWS_REGION = 'dataprism-aws-region';
 
 // ── Getters ──
 
-export function getAnthropicKey(): string {
-  return localStorage.getItem(KEY_API_KEY) || '';
+export function getModelEndpoint(): string {
+  return localStorage.getItem(KEY_MODEL_ENDPOINT) || '';
+}
+
+export function getOAuthToken(): string {
+  return localStorage.getItem(KEY_OAUTH_TOKEN) || '';
+}
+
+export function getOAuthClientId(): string {
+  return localStorage.getItem(KEY_OAUTH_CLIENT_ID) || '';
+}
+
+export function getOAuthTokenUrl(): string {
+  return localStorage.getItem(KEY_OAUTH_TOKEN_URL) || '';
 }
 
 export function getDatabricksConfig() {
@@ -30,9 +45,24 @@ export function getAWSConfig() {
 
 // ── Setters ──
 
-export function setAnthropicKey(key: string) {
-  if (key) localStorage.setItem(KEY_API_KEY, key);
-  else localStorage.removeItem(KEY_API_KEY);
+export function setModelEndpoint(endpoint: string) {
+  if (endpoint) localStorage.setItem(KEY_MODEL_ENDPOINT, endpoint);
+  else localStorage.removeItem(KEY_MODEL_ENDPOINT);
+}
+
+export function setOAuthToken(token: string) {
+  if (token) localStorage.setItem(KEY_OAUTH_TOKEN, token);
+  else localStorage.removeItem(KEY_OAUTH_TOKEN);
+}
+
+export function setOAuthClientId(clientId: string) {
+  if (clientId) localStorage.setItem(KEY_OAUTH_CLIENT_ID, clientId);
+  else localStorage.removeItem(KEY_OAUTH_CLIENT_ID);
+}
+
+export function setOAuthTokenUrl(tokenUrl: string) {
+  if (tokenUrl) localStorage.setItem(KEY_OAUTH_TOKEN_URL, tokenUrl);
+  else localStorage.removeItem(KEY_OAUTH_TOKEN_URL);
 }
 
 export function setDatabricksConfig(host: string, token: string, warehouseId: string) {
@@ -58,8 +88,11 @@ export function setAWSConfig(accessKeyId: string, secretAccessKey: string, regio
 export function getCredentialHeaders(): Record<string, string> {
   const headers: Record<string, string> = {};
 
-  const apiKey = getAnthropicKey();
-  if (apiKey) headers['x-anthropic-api-key'] = apiKey;
+  const modelEndpoint = getModelEndpoint();
+  if (modelEndpoint) headers['x-model-endpoint'] = modelEndpoint;
+
+  const oauthToken = getOAuthToken();
+  if (oauthToken) headers['Authorization'] = `Bearer ${oauthToken}`;
 
   const db = getDatabricksConfig();
   if (db.host) headers['x-databricks-host'] = db.host;
